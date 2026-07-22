@@ -1,36 +1,41 @@
-# 🏆 SnapCup- (Win32 / C++ Screen Capture Utility)
+![C++](https://img.shields.io/badge/Language-C%2B%2B17-4A4A4A?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Windows%20x64-333333?style=flat-square)
+![API](https://img.shields.io/badge/API-Win32%20%2F%20GDI%2B-2B2B2B?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-222222?style=flat-square)
 
-**SnapCup-** is a lightweight, high-performance Windows desktop screenshot application written in pure **C++17**, utilizing the **Win32 API** and **GDI+**. It features modular architecture, dynamic double-buffered rendering, real-time zoom functionality, and zero heavy third-party dependencies.
+# SnapCup
 
----
-
-## ✨ Core Features
-
-- **Rectangle Selection:** Precision drag-and-drop region capture.
-- **Freehand Snipping:** Draw custom free-form paths for irregular screen areas.
-- **Real-time Magnifier:** Smooth mouse wheel zooming for pixel-accurate selection.
-- **Pure Native Performance:** Built directly on top of Windows core libraries (`gdiplus`, `win32`).
-- **Resource Compilation:** Embedded application icons directly into the binary using `windres`.
-- **Modular Design:** Strict architectural separation between UI logic and core system callbacks.
+**SnapCup** is a zero-dependency, high-performance Windows desktop capture utility engineered in pure **C++17**. Built directly on top of the **Win32 API** and **GDI+**, it eliminates runtime abstraction overheads, delivering raw system responsiveness and pixel-accurate screen manipulation.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## Technical Specifications
 
-- **Language:** C++17
-- **Graphics Engine:** GDI+ (Anti-aliasing, Memory DC, Double Buffering)
-- **Framework:** Win32 Desktop API / Windows Message Hooks
-- **Toolchain:** MinGW-w64 (`g++`, `windres`)
+* **Custom Region Selection:** Precision coordinate tracking for bounding-box capture.
+* **Freehand Vector Pathing:** Dynamic arbitrary polygon clipping for complex selection boundaries.
+* **Real-time Pixel Magnifier:** Double-buffered viewport zooming via high-frequency mouse wheel input.
+* **Native OS Integration:** Directly accesses Windows Subsystem display buffers without third-party frameworks.
+* **Embedded Resource Compilation:** Binary assets natively linked using the `windres` toolchain.
+* **Modular Software Architecture:** Explicit architectural decoupling between OS event loops and UI rendering layers.
 
 ---
 
-## 🚀 Building & Running
+## System Architecture & Stack
+
+* **Core Language:** C++17 (ISO/IEC 14882:2017 standard)
+* **Graphics Engine:** GDI+ Subsystem (Memory Device Contexts, Anti-aliasing, Double Buffering)
+* **Operating System Interfaces:** Win32 API / Windows Event Hooks
+* **Build Toolchain:** MinGW-w64 (`g++`, `windres`)
+
+---
+
+## Build Configuration & Execution
 
 ### Prerequisites
-- GCC / MinGW-w64 toolchain installed on Windows.
+* GCC / MinGW-w64 Toolchain configured in environment PATH.
 
-### Compilation Steps
+### Build Sequence
 
-1. **Compile Binary Resources:**
+1. **Compile Native Resource Objects:**
    ```powershell
    windres -I resource resource/resource.rc -o resource.o
